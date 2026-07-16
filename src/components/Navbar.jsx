@@ -42,6 +42,7 @@ const Navbar = () => {
     const navLinks = [
         { name: 'Home', path: '/' },
         { name: 'Associations', path: '/#associations' },
+        { name: 'Education', path: '/#education' },
         { name: 'Skills', path: '/#skills' },
         { name: 'Projects', path: '/#projects' },
         { name: 'SaaS', path: '/#saas-modules' },
@@ -53,10 +54,12 @@ const Navbar = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16">
                     {/* Logo/Brand */}
-                    <div className="flex-shrink-0 flex items-center gap-2">
-                        <FaCode className="text-sky-500 dark:text-sky-400 text-2xl" />
-                        <span className="font-extrabold text-xl tracking-tight bg-gradient-to-r from-sky-500 to-indigo-500 dark:from-sky-400 dark:to-indigo-400 bg-clip-text text-transparent">
-                            {PERSONAL_INFO.name}
+                    <div className="flex-shrink-0 flex items-center gap-2.5 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                        <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform duration-200">
+                            <FaCode className="text-base" />
+                        </div>
+                        <span className="font-extrabold text-base tracking-tight text-slate-900 dark:text-white group-hover:text-sky-500 dark:group-hover:text-sky-400 transition-colors duration-200">
+                            Md Romaan
                         </span>
                     </div>
 

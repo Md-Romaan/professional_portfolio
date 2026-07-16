@@ -8,6 +8,15 @@ export const PERSONAL_INFO = {
     degree: "B.E (Computer Science & Engineering)"
 };
 
+export const EDUCATION = {
+    university: "Visvesvaraya Technological University (VTU)",
+    location: "Belagavi, Karnataka, India",
+    degree: "Bachelor of Engineering (B.E.)",
+    major: "Computer Science & Engineering",
+    duration: "2018 - 2022",
+    logo: "https://vtu.ac.in/wp-content/uploads/2019/03/logo.png"
+};
+
 export const SKILLS = [
     {
         category: "Front-End",

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { FaGraduationCap, FaCode, FaRobot, FaGlobe, FaEnvelope, FaMapMarkerAlt, FaGithub, FaLinkedin, FaPaperPlane, FaLaptopCode, FaDatabase, FaTools, FaCloudUploadAlt, FaFolderOpen, FaCheckCircle, FaCashRegister, FaUsers, FaBoxes, FaFileInvoiceDollar, FaCoins, FaUndo, FaChartBar, FaSlidersH, FaMobileAlt, FaSync, FaCogs, FaRoute, FaServer, FaCreditCard, FaCalendarAlt, FaFileInvoice, FaGift } from 'react-icons/fa'
-import { PERSONAL_INFO, SKILLS, PROJECTS, SAAS_MODULES, AI_COMMERCE_MODULES, SPA_SAAS_MODULES, ASSOCIATIONS } from '../config/constants'
+import { PERSONAL_INFO, SKILLS, PROJECTS, SAAS_MODULES, AI_COMMERCE_MODULES, SPA_SAAS_MODULES, ASSOCIATIONS, EDUCATION } from '../config/constants'
+import emailjs from '@emailjs/browser'
 
 const Home = () => {
     const [formStatus, setFormStatus] = useState('')
@@ -144,8 +145,26 @@ const Home = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        setFormStatus('Message sent successfully! 🚀')
-        setTimeout(() => setFormStatus(''), 4000)
+        setFormStatus('Sending...')
+
+        // Replace with your EmailJS service_id, template_id, and public_key
+        emailjs.sendForm(
+            'service_7fpr7re', 
+            'template_nebs3nh', 
+            e.target,
+            'XlW6pPqzntIuv3vyi'
+        ).then(
+            () => {
+                setFormStatus('Message sent successfully! 🚀')
+                e.target.reset()
+                setTimeout(() => setFormStatus(''), 4000)
+            },
+            (error) => {
+                setFormStatus('Failed to send message. Please try again. ❌')
+                console.error('EmailJS Error:', error)
+                setTimeout(() => setFormStatus(''), 4000)
+            }
+        )
     }
 
     // Map skill categories to specific icons
@@ -345,6 +364,53 @@ const Home = () => {
                             </div>
                         </a>
                     ))}
+                </div>
+            </section>
+
+            {/* Education Section */}
+            <section id="education" className="scroll-mt-20 py-8 reveal">
+                <div className="text-center max-w-3xl mx-auto mb-12">
+                    <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">
+                        Education
+                    </h2>
+                    <p className="mt-4 text-lg text-slate-600 dark:text-slate-400">
+                        Academic background and software engineering foundation.
+                    </p>
+                </div>
+
+                <div className="max-w-3xl mx-auto">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6 transition-all duration-300 hover:border-sky-500 dark:hover:border-sky-400 hover:-translate-y-1">
+                        <div className="flex-shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-white p-2 flex items-center justify-center overflow-hidden border border-slate-150 dark:border-slate-850">
+                            <img
+                                src={EDUCATION.logo}
+                                alt="VTU Logo"
+                                className="w-full h-full object-contain"
+                                onError={(e) => {
+                                    e.target.style.display = 'none';
+                                    e.target.parentNode.innerHTML = '<span class="text-4xl">🎓</span>';
+                                }}
+                            />
+                        </div>
+                        <div className="space-y-2 flex-grow">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                                    {EDUCATION.university}
+                                </h3>
+                                <span className="text-xs font-bold text-sky-500 dark:text-sky-400 border border-sky-500/20 dark:border-sky-400/20 px-2.5 py-1 rounded-md w-fit">
+                                    {EDUCATION.duration}
+                                </span>
+                            </div>
+                            <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                                {EDUCATION.degree} — {EDUCATION.major}
+                            </p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                                <FaMapMarkerAlt className="text-sky-500 dark:text-sky-400" /> {EDUCATION.location}
+                            </p>
+                            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-850 mt-2">
+                                Completed Bachelor of Engineering in Computer Science & Engineering under Visvesvaraya Technological University (VTU).
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -688,6 +754,7 @@ const Home = () => {
                                 <label className="text-xs font-bold text-slate-700 dark:text-slate-355 uppercase tracking-wider">Your Name</label>
                                 <input
                                     type="text"
+                                    name="user_name"
                                     required
                                     className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-sky-500 transition-colors duration-200"
                                     placeholder="John Doe"
@@ -697,6 +764,7 @@ const Home = () => {
                                 <label className="text-xs font-bold text-slate-700 dark:text-slate-355 uppercase tracking-wider">Email Address</label>
                                 <input
                                     type="email"
+                                    name="user_email"
                                     required
                                     className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-sky-500 transition-colors duration-200"
                                     placeholder="john@example.com"
@@ -708,6 +776,7 @@ const Home = () => {
                             <label className="text-xs font-bold text-slate-700 dark:text-slate-355 uppercase tracking-wider">Subject</label>
                             <input
                                 type="text"
+                                name="subject"
                                 required
                                 className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-sky-500 transition-colors duration-200"
                                 placeholder="Project Discussion"
@@ -718,6 +787,7 @@ const Home = () => {
                             <label className="text-xs font-bold text-slate-700 dark:text-slate-355 uppercase tracking-wider">Message</label>
                             <textarea
                                 rows="4"
+                                name="message"
                                 required
                                 className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-sky-500 transition-colors duration-200 resize-none"
                                 placeholder="Hi Romaan, I would love to collaborate on..."
