@@ -1,0 +1,10 @@
+# https://www.robotstxt.org/robotstxt.html
+
+# Allow all search engine crawlers and AI search agents to index and crawl all portfolio information
+User-agent: *
+Allow: /
+Disallow: /config/
+Disallow: /private/
+
+# Host & Sitemap Location
+Sitemap: https://github.com/Md-Romaan/sitemap.xml
